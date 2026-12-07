@@ -1,0 +1,30 @@
+
+curl -LsSf https://astral.sh/uv/install.sh | sh
+uv --version
+
+uv python install 3.12
+
+uv venv --python 3.12
+
+
+uv python pin 3.12
+
+uv sync
+uv tree
+
+----------------------------------------------
+uv add fastapi uvicorn pydantic pydantic-settings
+uv add python-dotenv
+uv add langchain langchain-core langchain-community
+uv add langchain-openai langchain-text-splitters
+uv add chromadb
+
+uv add --dev pytest pytest-cov ruff mypy
+
+----------------------------------------------
+
+uv tree
+uv tree --depth 1
+uv tree --outdated
+
+---------------------------------    --------------------------------
