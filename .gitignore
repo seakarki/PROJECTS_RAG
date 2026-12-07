@@ -33,3 +33,6 @@ qdrant_db/
 dist/
 build/
 *.egg-info/
+
+# Archived code
+src/archive/
