@@ -31,5 +31,9 @@ jobs:
       - name: Check Python syntax
         run: uv run python -m compileall -q src/rag
 
+
       - name: Run tests
         run: uv run python -m pytest tests/ -v
+        env:
+          DATABASE_URL: sqlite:///./test.db
+          API_KEY: test-api-key
