@@ -30,3 +30,6 @@ jobs:
 
       - name: Check Python syntax
         run: uv run python -m compileall -q src/rag
+
+      - name: Run unit tests
+        run: uv run pytest tests/ -v
