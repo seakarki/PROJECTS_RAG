@@ -10,18 +10,18 @@ jobs:
   validate:
     runs_on: ubuntu-latest
 
-  steps:
-    - name: Checkout repository
-      uses: actions/chekout@v4
-    - name: Set up Python
-      uses: actions/setup-python@v5
-      with:
-          python-version: "3.12"
-    - name: Install uv
-      uses: astral-sh/setup-uv@v5
+    steps:
+      - name: Checkout repository
+        uses: actions/chekout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+            python-version: "3.12"
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
 
-    - name: install dependencies
-      run: uv sync --frozen --no-dev
+      - name: install dependencies
+        run: uv sync --frozen --no-dev
 
-    - name: Check Python syntax
-      run: uv run python -m compileall -q src/rag
+      - name: Check Python syntax
+        run: uv run python -m compileall -q src/rag
