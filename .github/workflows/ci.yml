@@ -37,3 +37,13 @@ jobs:
         env:
           DATABASE_URL: sqlite:///./test.db
           API_KEY: test-api-key
+
+      - name: Run Trivy filesystem scan
+        uses: aquasecurity/trivy-action@0.33.1
+        with:
+          scan-type: fs
+          scan-ref: .
+          scanners: vuln,secret,misconfig
+          severity: HIGH,CRITICAL
+          exit-code: '1'
+          format: table
