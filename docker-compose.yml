@@ -102,3 +102,6 @@ services:
 volumes:
   redis_data:
   qdrant_data:
+
+#docker builder prune -f
+#docker builder prune -a -f

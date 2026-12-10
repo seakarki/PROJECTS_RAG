@@ -7,7 +7,6 @@ requires-python = ">=3.12,<3.13"
 dependencies = [
     "alembic>=1.20.1",
     "celery>=5.7.0",
-    "chromadb>=1.5.9",
     "docling>=2.151.1",
     "easyocr>=1.7.2",
     "fastapi>=0.163.2",

@@ -31,7 +31,6 @@ jobs:
       - name: Check Python syntax
         run: uv run python -m compileall -q src/rag
 
-
       - name: Run tests
         run: uv run python -m pytest tests/ -v
         env:
@@ -45,5 +44,19 @@ jobs:
           scan-ref: .
           scanners: vuln,secret,misconfig
           severity: HIGH,CRITICAL
+          exit-code: '1'
+          format: table
+
+      - name: Build Docker image
+        run: docker build -t projects-rag:ci .
+
+      - name: Run Trivy Docker image scan
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          scan-type: image
+          image-ref: projects-rag:ci
+          scanners: vuln,secret,misconfig
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
           exit-code: '1'
           format: table
