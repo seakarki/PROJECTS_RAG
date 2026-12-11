@@ -60,3 +60,8 @@ jobs:
           ignore-unfixed: true
           exit-code: '1'
           format: table
+
+
+# Name                  CloudName    SubscriptionId                        TenantId                              State    IsDefault
+# --------------------  -----------  ------------------------------------  ------------------------------------  -------  -----------
+# Azure subscription 1  AzureCloud   3c418d95-aff8-438a-bb8e-b1866571d31e  e57c6932-af6d-4f6f-89c9-2ce2e4d3d095  Enabled  True

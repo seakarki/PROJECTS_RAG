@@ -1,15 +1,16 @@
 from langchain_ollama import ChatOllama
+from langchain_openai import ChatOpenAI
 import os
+
+# 1. Initialize the standard OpenAI client
+
 
 class LLMService:
     def __init__(self):
-        self.llm = ChatOllama(
-            model="llama3.2",
+        self.llm = ChatOpenAI(
+                model=os.getenv("OPENAI_MODEL", "gpt-4o-mini"),
             temperature=0,
-            base_url=os.getenv(
-                "OLLAMA_BASE_URL",
-                "http://localhost:11434"
-            )
+            api_key=os.getenv("OPENAI_API_KEY")
         )
 
     def generate(self, prompt: str):
